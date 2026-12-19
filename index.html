@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator &amp; Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Calculator &amp; Converter</h1>
+    <button id="themeBtn">🌓</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="calcTab">Calculator</button>
+    <button class="tab-btn" data-tab="convertTab">Converter</button>
+  </nav>
+
+  <main>
+
+    <section id="calcTab" class="tab active">
+      <div class="calculator">
+        <div class="screen">
+          <div id="display">0</div>
+        </div>
+
+        <div class="keys">
+          <button class="key fn" data-value="C">C</button>
+          <button class="key fn" data-value="DEL">⌫</button>
+          <button class="key fn" data-value="%">%</button>
+          <button class="key op" data-value="/">÷</button>
+
+          <button class="key" data-value="7">7</button>
+          <button class="key" data-value="8">8</button>
+          <button class="key" data-value="9">9</button>
+          <button class="key op" data-value="*">×</button>
+
+          <button class="key" data-value="4">4</button>
+          <button class="key" data-value="5">5</button>
+          <button class="key" data-value="6">6</button>
+          <button class="key op" data-value="-">−</button>
+
+          <button class="key" data-value="1">1</button>
+          <button class="key" data-value="2">2</button>
+          <button class="key" data-value="3">3</button>
+          <button class="key op" data-value="+">+</button>
+
+          <button class="key fn" data-value="SIGN">±</button>
+          <button class="key" data-value="0">0</button>
+          <button class="key" data-value=".">.</button>
+          <button class="key equals" data-value="=">=</button>
+        </div>
+      </div>
+
+      <div class="history-box">
+        <div class="history-head">
+          <h2>History</h2>
+          <button id="clearHistoryBtn">Clear history</button>
+        </div>
+        <p id="historyEmpty">No calculations yet.</p>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+
+    <section id="convertTab" class="tab">
+      <div class="card">
+        <h2>Unit Converter</h2>
+
+        <label for="unitType">Convert</label>
+        <select id="unitType">
+          <option value="cm-in">cm → inch</option>
+          <option value="in-cm">inch → cm</option>
+          <option value="kg-lb">kg → lb</option>
+          <option value="lb-kg">lb → kg</option>
+          <option value="c-f">°C → °F</option>
+          <option value="f-c">°F → °C</option>
+        </select>
+
+        <label for="unitInput">Value</label>
+        <input id="unitInput" type="text" placeholder="Enter a number">
+        <small id="unitError" class="error-msg"></small>
+
+        <p class="result" id="unitResult"></p>
+      </div>
+
+      <div class="card">
+        <h2>Currency Converter</h2>
+
+        <label for="amountInput">Amount</label>
+        <input id="amountInput" type="text" placeholder="Enter an amount">
+        <small id="amountError" class="error-msg"></small>
+
+        <div class="row">
+          <div>
+            <label for="fromCurrency">From</label>
+            <select id="fromCurrency"></select>
+          </div>
+          <div>
+            <label for="toCurrency">To</label>
+            <select id="toCurrency"></select>
+          </div>
+        </div>
+
+        <p class="result" id="currencyResult"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
